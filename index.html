@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waddah Wedding Album</title>
+    <!-- Elegant Arabic Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Zfaf.css">
+</head>
+<body>
+<body>
+    <main class="gallery-container">
+        <div class="congrats-card">
+            <div class="image-wrapper">
+                <img src="wedding cong2.webp" alt=  "   بطاقة تهنئة زواج أخي العزيز وضاح حامد وعروسته المصون اسراء محمد النور">
+            </div>
+            
+            <div class="message-content">
+                <div class="divider">✦ ✦ ✦</div>
+            </div>
+        </div>
+    <main class="gallery">
+        <div class="photo-card"><img src="Album1.jpg" alt="صورة زواج 1"></div>
+        <div class="photo-card"><img src="Album7.jpg" alt="صورة زواج 2"></div>
+        <div class="photo-card"><img src="Album8.jpg" alt="صورة زواج 3"></div>
+        <div class="photo-card"><img src="Album6.jpg" alt="صورة زواج 4"></div>
+        <div class="photo-card"><img src="Album3.jpg" alt="صورة زواج 5"></div>
+        <div class="photo-card"><img src="Album9.jpg" alt="صورة زواج 6"></div>
+    </main>
+    <!-- نافذة تكبير الصورة (Lightbox) -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">&times;</button>
+    <img id="lightboxImg" src="" alt="صورة مكبرة">
+</div>
+
+<script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const galleryImages = document.querySelectorAll('.photo-card img');
+
+    galleryImages.forEach(img => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            closeLightbox();
+        }
+    });
+</script>
+
+</body>
+</html>
