@@ -1,0 +1,203 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #faf7f2; /* Soft warm cream background */
+    color: #3a3a3a;
+    line-height: 1.6;
+    padding: 40px 20px;
+}
+
+/* Header section */
+.hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: #b8860b; /* Classic wedding gold */
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Decorative gold line under the title */
+.divider {
+    width: 80px;
+    height: 3px;
+    background-color: #b8860b;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Responsive Gallery Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Photo Cards */
+.photo-card {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover; /* Keeps photos nicely cropped without stretching */
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.03);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+    .hero p {
+        font-size: 1.05rem;
+    }
+    .photo-card img {
+        height: 260px;
+    }
+}
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: radial-gradient(circle at top, #a61c2c 0%, #690f1a 60%, #3d070e 100%);
+    color: #fff8ee;
+    line-height: 1.6;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+/* إطار العنوان والتهنئة مع أنميشن */
+.hero {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 50px auto;
+    padding: 36px 28px;
+    background: rgba(58, 6, 13, 0.55);
+    border: 2px solid rgba(246, 211, 122, 0.65);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(246, 211, 122, 0.12);
+    backdrop-filter: blur(6px);
+    position: relative;
+    overflow: hidden;
+
+    /* أنميشن ظهور الإطار */
+    animation: frameIn 0.9s ease-out both;
+}
+
+/* لمعة ذهبية تمر على الإطار بهدوء */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(246, 211, 122, 0.14),
+        transparent
+    );
+    animation: shine 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: #f6d37a;
+    margin-bottom: 14px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    animation: textUp 0.8s ease-out 0.2s both;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #fce8d5;
+    margin-bottom: 20px;
+    animation: textUp 0.8s ease-out 0.45s both;
+}
+
+.divider {
+    width: 90px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f6d37a, transparent);
+    margin: 0 auto;
+    animation: expandLine 0.8s ease-out 0.65s both;
+}
+
+/* حركات الأنميشن */
+@keyframes frameIn {
+    from {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes textUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes expandLine {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 90px;
+        opacity: 1;
+    }
+}
+
+@keyframes shine {
+    0%, 60% {
+        left: -100%;
+    }
+    100% {
+        left: 160%;
+    }
+}
